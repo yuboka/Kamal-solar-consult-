@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamal Solar Consult | Solar Installation Nigeria</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; background:#f4f9f6; color:#333}
+    header {background:#0a7c4a; color:#fff; padding:20px}
+    nav a {color:#fff; margin-right:15px; text-decoration:none; font-weight:bold}
+    section {padding:40px 20px}
+    .hero {background:#e8fff3; text-align:center}
+    .card {background:#fff; padding:20px; margin:15px 0; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1)}
+    h1,h2 {color:#0a7c4a}
+    table {width:100%; border-collapse:collapse}
+    table, th, td {border:1px solid #ccc}
+    th, td {padding:8px; text-align:center}
+    footer {background:#0a7c4a; color:#fff; text-align:center; padding:15px}
+    button {background:#0a7c4a; color:#fff; border:none; padding:10px 15px; border-radius:5px; cursor:pointer; margin:5px}
+    input, textarea {padding:6px; width:100%}
+    .gallery img {width:100%; max-width:300px; border-radius:8px; margin:10px}
+    .gallery {display:flex; flex-wrap:wrap; justify-content:center}
+  </style>
+</head>
+<body><header>
+  <h1>Kamal Solar Consult</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#calculator">Load Calculator</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#quote">Get Quote</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header><section class="hero">
+  <h2>Reliable Solar Installation & Maintenance in Nigeria</h2>
+  <p>No fuel • No noise • Stable power for homes & businesses</p>
+</section><section id="about">
+  <h2>About Us</h2>
+  <div class="card">
+    <p>Kamal Solar Consult provides professional solar installation, maintenance, and energy audit services across Nigeria.</p>
+  </div>
+</section><section id="services">
+  <h2>Our Services</h2>
+  <div class="card">Solar system installation (Residential & Commercial)</div>
+  <div class="card">Inverter & battery setup (Lithium & Tubular)</div>
+  <div class="card">Maintenance, upgrades & repairs</div>
+  <div class="card">Load assessment & system design</div>
+</section><section id="calculator">
+  <h2>Solar Load Calculator</h2>
+  <div class="card">
+    <label><strong>Select Battery Type</strong></label>
+    <select id="battery">
+      <option value="100">100Ah Lead‑acid (12V)</option>
+      <option value="200" selected>200Ah Lead‑acid (12V)</option>
+      <option value="lithium">Lithium 48V System</option>
+    </select><table id="loadTable">
+  <tr>
+    <th>Appliance</th><th>Qty</th><th>Power (W)</th><th>Hours/Night</th><th>Energy (Wh)</th>
+  </tr>
+  <tr>
+    <td><input value="LED Bulb"></td>
+    <td><input type="number" value="6"></td>
+    <td><input type="number" value="10"></td>
+    <td><input type="number" value="6"></td>
+    <td>0</td>
+  </tr>
+</table>
+
+<button onclick="addRow()">Add Appliance</button>
+<button onclick="calculateLoad()">Calculate</button>
+<button onclick="exportExcel()">Export to Excel</button>
+<button onclick="exportPDF()">Generate PDF</button>
+
+<h3 id="result"></h3>
+<h3 id="package"></h3>
+<h3 id="price"></h3>
+<h3 id="backup"></h3>
+
+  </div>
+</section><section id="gallery">
+  <h2>Installation Gallery</h2>
+  <div class="card gallery">
+    <img src="https://via.placeholder.com/300x200?text=Solar+Installation+1" />
+    <img src="https://via.placeholder.com/300x200?text=Solar+Installation+2" />
+    <img src="https://via.placeholder.com/300x200?text=Solar+Installation+3" />
+  </div>
+</section><section id="quote">
+  <h2>Request a Quotation</h2>
+  <div class="card">
+    <form onsubmit="sendQuote(event)">
+      <label>Full Name</label><input id="name" required />
+      <label>Phone / WhatsApp</label><input id="phone" required />
+      <label>Location</label><input id="location" required />
+      <label>Message</label><textarea id="message"></textarea>
+      <button type="submit">Send Request via WhatsApp</button>
+    </form>
+  </div>
+</section><section id="contact">
+  <h2>Contact Us</h2>
+  <div class="card">
+    <p><strong>WhatsApp / Call:</strong> 0803 214 0450</p>
+    <p><strong>Service Area:</strong> Nationwide, Nigeria</p>
+  </div>
+</section><footer>
+  <p>© 2026 Kamal Solar Consult</p>
+</footer><script>
+function addRow(){
+  const t=document.getElementById('loadTable');
+  const r=t.insertRow();
+  r.innerHTML='<td><input></td><td><input type=number value=1></td><td><input type=number></td><td><input type=number></td><td>0</td>';
+}
+
+function calculateLoad(){
+  const t=document.getElementById('loadTable');
+  let total=0;
+  for(let i=1;i<t.rows.length;i++){
+    const q=t.rows[i].cells[1].children[0].value;
+    const p=t.rows[i].cells[2].children[0].value;
+    const h=t.rows[i].cells[3].children[0].value;
+    const e=q*p*h;
+    t.rows[i].cells[4].innerText=e;
+    total+=e;
+  }
+  document.getElementById('result').innerText='Total Night Load: '+total+' Wh';
+
+  let pack='', price='';
+  if(total<=1500){pack='BASIC HOME (1–1.5kVA)'; price='₦750,000 – ₦900,000';}
+  else if(total<=3000){pack='STANDARD HOME (2.5–3.5kVA)'; price='₦1.2m – ₦1.6m';}
+  else if(total<=5000){pack='BUSINESS / OFFICE (5kVA)'; price='₦2.2m – ₦2.8m';}
+  else {pack='COMMERCIAL (10kVA+)'; price='₦4m+';}
+
+  document.getElementById('package').innerText='Recommended Package: '+pack;
+  document.getElementById('price').innerText='Estimated Price: '+price;
+
+  const battery=document.getElementById('battery').value;
+  let Ah=200, V=12, usable=0.8;
+  if(battery==='100') Ah=100;
+  if(battery==='lithium'){Ah=100; V=48; usable=0.9;}
+
+  const usableEnergy=Ah*V*usable;
+  const backup=(usableEnergy/total).toFixed(1);
+  document.getElementById('backup').innerText='Estimated Night Backup Time: '+backup+' hours';
+}
+  document.getElementById('result').innerText='Total Daily Energy: '+total+' Wh';
+
+  let pack='';
+  if(total<=1500) pack='Recommended Package: BASIC HOME (1–1.5kVA)';
+  else if(total<=3000) pack='Recommended Package: STANDARD HOME (2.5–3.5kVA)';
+  else if(total<=5000) pack='Recommended Package: BUSINESS / OFFICE (5kVA)';
+  else pack='Recommended Package: COMMERCIAL (10kVA+)';
+
+  document.getElementById('package').innerText=pack;
+
+  // Backup time estimation
+  const batteryCapacityAh = 200; // default example
+  const batteryVoltage = 12; // volts
+  const usableEnergy = batteryCapacityAh * batteryVoltage * 0.8; // 80% usable
+  const backupHours = total > 0 ? (usableEnergy / total).toFixed(1) : 0;
+  document.getElementById('backup').innerText = 'Estimated Battery Backup Time: ' + backupHours + ' hours (200Ah @12V example)';
+}
+
+function exportExcel(){
+  let csv='Metric,Value
+';
+  csv+='Total Night Load,'+document.getElementById('result').innerText+'
+';
+  csv+='Package,'+document.getElementById('package').innerText+'
+';
+  csv+='Price,'+document.getElementById('price').innerText+'
+';
+  csv+='Backup,'+document.getElementById('backup').innerText+'
+';
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='Kamal_Solar_Report.csv';
+  a.click();
+}
+
+function exportPDF(){window.print();}
+    row.push(t.rows[i].cells[4].innerText);
+    csv+=row.join(',')+'\n';
+  }
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='Kamal_Solar_Load_Calculation.csv';
+  a.click();
+}
+
+function sendQuote(e){
+  e.preventDefault();
+  const text=`Solar Quotation Request%0AName: ${name.value}%0APhone: ${phone.value}%0ALocation: ${location.value}%0AMessage: ${message.value}`;
+  window.open('https://wa.me/2348032140450?text='+text,'_blank');
+}
+</script></body>
+</html>
